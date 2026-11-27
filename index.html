@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粤珍楼 · 广府老味｜烧腊 · 点心 · 生猛海鲜</title>
+<meta name="description" content="粤珍楼，1978 年开业于广州西关。荔枝木明炉烧鹅、手工现包点心、每日码头直送海鲜。在线看菜单、点餐、订座。">
+<style>
+:root{
+  --ink:#1c2723;
+  --ink-2:#3b4741;
+  --muted:#6d7873;
+  --red:#9c2b23;
+  --red-d:#7d1d17;
+  --gold:#b0832f;
+  --cream:#faf6ee;
+  --cream-2:#f3ebdc;
+  --paper:#ffffff;
+  --line:#e7ddcb;
+  --line-2:#efe7d8;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  --shadow-sm:0 1px 2px rgba(28,39,35,.05), 0 6px 18px rgba(28,39,35,.05);
+  --shadow-md:0 10px 40px rgba(28,39,35,.10);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;line-height:1.25;letter-spacing:.01em}
+p{margin:0}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
+section{scroll-margin-top:84px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:76px;
+  display:flex;align-items:center;
+  background:rgba(250,246,238,.72);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid transparent;
+  transition:.35s ease;
+}
+.site-header.scrolled{
+  background:rgba(250,246,238,.94);
+  border-bottom-color:var(--line);
+  box-shadow:0 6px 24px rgba(28,39,35,.05);
+}
+.header-inner{display:flex;align-items:center;gap:28px;width:min(1200px,calc(100% - 48px));margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--red),var(--red-d));
+  color:#fff;font-family:var(--serif);font-size:22px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:var(--serif);font-size:20px;letter-spacing:.16em}
+.brand-text small{font-size:9.5px;letter-spacing:.18em;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-size:14.5px;color:var(--ink-2);position:relative;padding:6px 0}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:.28s;
+}
+.nav a:hover{color:var(--red)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav a.active{color:var(--red)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.phone{font-size:14px;color:var(--ink-2);white-space:nowrap;letter-spacing:.02em}
+.phone b{font-weight:600}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 22px;border-radius:999px;font-size:14.5px;
+  transition:.25s;white-space:nowrap;
+}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(156,43,35,.22)}
+.btn-primary:hover{background:var(--red-d);transform:translateY(-1px);box-shadow:0 12px 26px rgba(156,43,35,.28)}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.btn-cream{background:var(--cream-2);color:var(--ink);border:1px solid var(--line)}
+.btn-cream:hover{background:#ece0cb}
+.cart-btn{
+  position:relative;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);display:grid;place-items:center;background:var(--paper);
+  transition:.25s;
+}
+.cart-btn:hover{border-color:var(--gold);color:var(--red)}
+.cart-count{
+  position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;
+  border-radius:999px;background:var(--red);color:#fff;font-size:11px;
+  display:grid;place-items:center;font-family:var(--sans);font-weight:600;
+  transform:scale(0);transition:.25s;
+}
+.cart-count.show{transform:scale(1)}
+.hamburger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper)}
+.hamburger span{display:block;width:18px;height:1.6px;background:var(--ink);margin:4px auto;transition:.25s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 76px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(760px 460px at 78% 18%, #f0e2c6 0%, rgba(240,226,198,0) 70%),
+    radial-gradient(600px 400px at 6% 0%, #f6efdf 0%, rgba(246,239,223,0) 65%),
+    repeating-linear-gradient(90deg, rgba(156,43,35,.045) 0 1px, transparent 1px 74px),
+    repeating-linear-gradient(0deg, rgba(156,43,35,.045) 0 1px, transparent 1px 74px);
+  mask-image:linear-gradient(180deg,#000 60%,transparent 100%);
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(38px,5vw,64px);letter-spacing:.02em;line-height:1.18}
+.hero h1 em{font-style:normal;color:var(--red);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+  background:linear-gradient(90deg,rgba(176,131,47,.28),rgba(176,131,47,.05));z-index:-1;
+}
+.lede{margin-top:24px;max-width:46ch;color:var(--ink-2);font-size:16.5px;line-height:1.85}
+.hero-btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-btns .btn{height:50px;padding:0 28px;font-size:15px}
+.hero-stats{display:flex;gap:44px;margin:46px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats dt{font-family:var(--serif);font-size:28px;color:var(--ink);line-height:1}
+.hero-stats dd{margin:8px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+.hero-art{position:relative}
+.hero-art .frame{
+  border-radius:50% 50% 46% 46%/52% 52% 48% 48%;
+  overflow:hidden;box-shadow:var(--shadow-md);border:10px solid #fff;
+  transform:rotate(-1.5deg);
+}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-badge{
+  position:absolute;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-sm);
+  font-size:12.5px;line-height:1.5;
+}
+.hero-badge b{display:block;font-family:var(--serif);font-size:15px;margin-bottom:2px}
+.hero-badge.b1{right:-6px;top:12%;animation:float 6s ease-in-out infinite}
+.hero-badge.b2{left:-14px;bottom:14%;animation:float 7s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-9px)}}
+.dot-live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2f8f5b;margin-right:6px;vertical-align:1px}
+
+/* ---------- strip ---------- */
+.strip{border-block:1px solid var(--line);background:rgba(255,255,255,.5)}
+.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.strip-item{display:flex;gap:16px;padding:28px 24px;align-items:flex-start}
+.strip-item+.strip-item{border-left:1px solid var(--line)}
+.strip-item svg{flex-shrink:0;color:var(--red);margin-top:4px}
+.strip-item b{display:block;font-family:var(--serif);font-size:16.5px;margin-bottom:3px}
+.strip-item p{font-size:13.5px;color:var(--muted);line-height:1.65}
+
+/* ---------- section base ---------- */
+.section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:44px}
+.sec-head .left{max-width:56ch}
+.sec-tag{font-size:12px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:block}
+.sec-head h2{font-size:clamp(26px,3.2vw,40px)}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.8}
+.sec-head .right{flex-shrink:0}
+
+/* ---------- menu ---------- */
+.menu{background:var(--cream)}
+.menu-toolbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:32px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);font-size:14px;color:var(--ink-2);transition:.22s;
+}
+.tab:hover{border-color:var(--gold);color:var(--red)}
+.tab.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.search{margin-left:auto;position:relative;width:240px}
+.search input{
+  width:100%;height:40px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);padding:0 16px 0 40px;font-size:14px;outline:none;transition:.22s;
+}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,131,47,.12)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.dish-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{
+  background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+  transition:.3s cubic-bezier(.2,.7,.3,1);
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line)}
+.card-art{position:relative;aspect-ratio:400/260;overflow:hidden;background:var(--cream-2)}
+.card-art svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-art svg{transform:scale(1.05)}
+.badge{
+  position:absolute;top:12px;left:12px;z-index:2;font-size:11px;letter-spacing:.1em;
+  padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);
+  color:var(--red);border:1px solid rgba(156,43,35,.2);font-weight:600;
+}
+.card-body{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
+.card-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card-title h3{font-size:17.5px}
+.card-title .en{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:2px;display:block}
+.price{font-family:var(--serif);font-size:18px;color:var(--red);white-space:nowrap}
+.price small{font-size:11px;color:var(--muted);font-family:var(--sans);margin-left:2px}
+.card-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:10px;flex:1}
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.chip{font-size:11px;color:var(--ink-2);background:var(--cream-2);border-radius:6px;padding:3px 8px}
+.card-foot .add{
+  margin-left:auto;height:34px;padding:0 14px;border-radius:999px;
+  background:var(--ink);color:var(--cream);font-size:13px;transition:.22s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.card-foot .add:hover{background:var(--red)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted);font-size:14.5px}
+.menu-note{margin-top:26px;font-size:12.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+
+/* ---------- booking ---------- */
+.booking{background:linear-gradient(180deg,var(--cream) 0%,#f6efdf 100%);border-block:1px solid var(--line)}
+.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.booking-copy h2{font-size:clamp(26px,3.2vw,40px);margin-bottom:18px}
+.booking-copy p{color:var(--ink-2);font-size:15.5px;line-height:1.85;max-width:44ch}
+.booking-points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.booking-points li{display:flex;gap:12px;font-size:14px;color:var(--ink-2)}
+.booking-points svg{flex-shrink:0;color:var(--red);margin-top:3px}
+.form-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:24px;
+  padding:34px;box-shadow:var(--shadow-sm);
+}
+.form-card h3{font-size:20px;margin-bottom:6px}
+.form-card .sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;color:var(--ink-2);letter-spacing:.06em}
+.field input,.field select{
+  height:46px;border-radius:10px;border:1px solid var(--line);background:var(--cream);
+  padding:0 14px;font-size:14px;outline:none;transition:.22s;width:100%;
+}
+.field input:focus,.field select:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(176,131,47,.12)}
+.field.err input,.field.err select{border-color:#c0392b;background:#fdf1ef}
+.field .msg{font-size:11.5px;color:#c0392b;display:none}
+.field.err .msg{display:block}
+.form-card .btn{width:100%;height:50px;margin-top:22px;font-size:15px}
+.form-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px}
+.success{
+  display:none;text-align:center;padding:26px 6px 8px;
+}
+.success.on{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.success .tick{
+  width:60px;height:60px;border-radius:50%;background:#eaf5ee;color:#2f8f5b;
+  display:grid;place-items:center;margin:0 auto 18px;
+}
+.success h3{font-size:21px;margin-bottom:10px}
+.success p{font-size:13.5px;color:var(--muted);line-height:1.8}
+.success .code{
+  display:inline-block;margin-top:16px;font-family:var(--serif);font-size:18px;
+  letter-spacing:.14em;color:var(--red);background:var(--cream-2);padding:8px 20px;border-radius:10px;
+}
+.success button{margin-top:22px;font-size:13px;color:var(--muted);text-decoration:underline}
+
+/* ---------- stores ---------- */
+.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.store{
+  background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r);
+  padding:28px;transition:.3s;position:relative;overflow:hidden;
+}
+.store:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.store .skyline{height:80px;margin:-28px -28px 22px;background:var(--cream-2)}
+.store .skyline svg{width:100%;height:100%;display:block}
+.store h3{font-size:19px;display:flex;align-items:center;gap:9px}
+.store .flag{font-size:10.5px;color:#2f8f5b;border:1px solid #cfe6d9;background:#eff8f3;border-radius:999px;padding:2px 8px;font-family:var(--sans)}
+.store .addr{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.75}
+.store dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:20px 0 0;font-size:13px;padding-top:18px;border-top:1px dashed var(--line)}
+.store dt{color:var(--muted)}
+.store dd{margin:0;color:var(--ink-2)}
+.store .store-btn{margin-top:20px;width:100%;height:40px;font-size:13.5px;border-radius:10px}
+
+/* ---------- story ---------- */
+.story{background:var(--paper);border-block:1px solid var(--line)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story-art{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md)}
+.story-art svg{display:block;width:100%}
+.story-text h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:20px}
+.story-text p{color:var(--ink-2);font-size:15px;line-height:1.95;margin-bottom:16px}
+.timeline{list-style:none;padding:0;margin:32px 0 0;position:relative}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.timeline li{position:relative;padding-left:28px;margin-bottom:20px}
+.timeline li:last-child{margin-bottom:0}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;
+  background:var(--cream);border:2px solid var(--gold);
+}
+.timeline b{font-family:var(--serif);font-size:15px;color:var(--red);margin-right:10px}
+.timeline span{font-size:14px;color:var(--ink-2)}
+
+/* ---------- reviews ---------- */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:14px}
+.review blockquote{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink-2);flex:1}
+.review .who{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-2)}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:15px;color:#fff;background:var(--ink)}
+.review .who b{display:block;font-size:13.5px;font-weight:600}
+.review .who small{font-size:11.5px;color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq{background:var(--cream)}
+.faq-list{max-width:840px;margin:0 auto;border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{
+  width:100%;display:flex;align-items:center;gap:18px;padding:22px 4px;text-align:left;
+  font-size:16px;font-family:var(--serif);color:var(--ink);transition:.2s;
+}
+.qa button:hover{color:var(--red)}
+.qa .idx{font-size:12px;color:var(--gold);font-family:var(--sans);letter-spacing:.1em;min-width:22px}
+.qa .plus{margin-left:auto;width:24px;height:24px;position:relative;flex-shrink:0}
+.qa .plus::before,.qa .plus::after{
+  content:"";position:absolute;background:var(--ink-2);transition:.3s;border-radius:2px;
+}
+.qa .plus::before{left:50%;top:4px;bottom:4px;width:1.5px;transform:translateX(-50%)}
+.qa .plus::after{top:50%;left:4px;right:4px;height:1.5px;transform:translateY(-50%)}
+.qa.on .plus::after{transform:translateY(-50%) rotate(90deg);opacity:0}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qa .ans p{padding:0 4px 24px 40px;font-size:14px;color:var(--muted);line-height:1.9;max-width:70ch}
+.qa.on .ans{max-height:300px}
+
+/* ---------- footer ---------- */
+.footer{background:#f4ecdd;border-top:1px solid var(--line);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:44px;padding-bottom:52px}
+.footer h4{font-size:14px;letter-spacing:.16em;margin-bottom:18px;color:var(--ink)}
+.footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.footer li a,.footer p{font-size:13.5px;color:var(--muted);transition:.2s}
+.footer li a:hover{color:var(--red)}
+.footer .brand{margin-bottom:16px}
+.footer .about{font-size:13.5px;color:var(--muted);line-height:1.85;max-width:34ch}
+.sub-form{display:flex;gap:8px;margin-top:14px}
+.sub-form input{
+  flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  padding:0 14px;font-size:13.5px;outline:none;min-width:0;
+}
+.sub-form input:focus{border-color:var(--gold)}
+.sub-form button{height:42px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:13.5px}
+.sub-form button:hover{background:var(--red)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+}
+
+/* ---------- cart drawer ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(28,39,35,.38);opacity:0;pointer-events:none;
+  transition:.35s;z-index:80;backdrop-filter:blur(2px);
+}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);
+  z-index:90;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.3,1);
+  display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(28,39,35,.16);
+}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:18px}
+.drawer-head .close{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.drawer-head .close:hover{background:var(--cream-2);color:var(--ink)}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 26px}
+.cart-empty{text-align:center;color:var(--muted);font-size:13.5px;padding:70px 0;line-height:2}
+.cart-empty svg{color:var(--line);margin-bottom:16px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.cart-item .thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--cream-2)}
+.cart-item .thumb svg{width:100%;height:100%}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .info b{font-size:14px;font-weight:600;display:block}
+.cart-item .info span{font-size:12px;color:var(--muted)}
+.cart-item .line{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.qty{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:26px;height:26px;display:grid;place-items:center;font-size:15px;color:var(--ink-2);line-height:1}
+.qty button:hover{background:var(--cream-2);color:var(--red)}
+.qty span{font-size:13px;min-width:22px;text-align:center}
+.cart-item .sum{font-family:var(--serif);font-size:14px;color:var(--red)}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 26px 26px;background:var(--cream)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.total-row span{font-size:13.5px;color:var(--muted)}
+.total-row b{font-family:var(--serif);font-size:26px;color:var(--red)}
+.drawer-foot .note{font-size:11.5px;color:var(--muted);margin-bottom:16px}
+.drawer-foot .btn{width:100%;height:48px}
+
+/* ---------- dish modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .mask{position:absolute;inset:0;background:rgba(28,39,35,.45);backdrop-filter:blur(3px)}
+.modal-card{
+  position:relative;width:min(760px,100%);background:var(--paper);border-radius:22px;
+  overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transform:translateY(14px) scale(.98);
+  transition:.35s cubic-bezier(.2,.7,.3,1);max-height:92vh;
+}
+.modal.on .modal-card{transform:none}
+.modal-art{background:var(--cream-2)}
+.modal-art svg{width:100%;height:100%;display:block}
+.modal-info{padding:34px 32px;display:flex;flex-direction:column;overflow-y:auto}
+.modal-info h3{font-size:24px;margin-bottom:4px}
+.modal-info .en{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.modal-info .price{font-size:24px;margin-top:16px}
+.modal-info .desc{font-size:14px;color:var(--ink-2);line-height:1.9;margin-top:14px}
+.modal-meta{display:grid;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.modal-meta div{display:flex;gap:12px;font-size:13px}
+.modal-meta dt{color:var(--muted);min-width:56px}
+.modal-meta dd{margin:0;color:var(--ink-2)}
+.modal-info .btn{margin-top:auto;height:46px}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--ink);z-index:2;
+}
+.modal-close:hover{background:#fff;color:var(--red)}
+
+/* ---------- toast / misc ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:120;
+  background:var(--ink);color:var(--cream);padding:13px 22px;border-radius:999px;
+  font-size:13.5px;box-shadow:0 12px 30px rgba(28,39,35,.25);opacity:0;
+  pointer-events:none;transition:.35s;display:flex;align-items:center;gap:9px;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:26px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;
+  box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transition:.3s;z-index:50;color:var(--ink);
+}
+.to-top.on{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--ink);color:var(--cream)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .dish-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{gap:36px}
+  .nav{gap:18px}
+  .phone{display:none}
+}
+@media(max-width:900px){
+  .nav{
+    position:fixed;top:76px;left:0;right:0;background:var(--cream);
+    flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);
+    transform:translateY(-120%);transition:.35s;margin-left:0;
+    box-shadow:var(--shadow-md);
+  }
+  .nav.on{transform:none}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line-2);font-size:15px}
+  .nav a::after{display:none}
+  .hamburger{display:block}
+  .hero{padding-top:112px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-art{max-width:460px;margin:0 auto}
+  .hero-stats{gap:32px}
+  .strip-inner{grid-template-columns:1fr}
+  .strip-item+.strip-item{border-left:0;border-top:1px solid var(--line)}
+  .booking-grid,.story-grid{grid-template-columns:1fr;gap:40px}
+  .store-grid,.review-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .modal-card{grid-template-columns:1fr}
+  .modal-art{max-height:220px}
+  .modal-info{padding:26px}
+}
+@media(max-width:720px){
+  .wrap,.header-inner{width:calc(100% - 32px)}
+  .section{padding:68px 0}
+  .dish-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card-body{padding:14px}
+  .card-desc{display:none}
+  .card-title h3{font-size:15.5px}
+  .search{margin-left:0;width:100%}
+  .form-card{padding:24px}
+  .form-grid{grid-template-columns:1fr}
+  .btn-primary.header{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;gap:24px}
+  .hero-stats dt{font-size:24px}
+}
+@media(max-width:480px){
+  .dish-grid{grid-template-columns:1fr}
+  .card-desc{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">粤</span>
+      <span class="brand-text">
+        <strong>粤珍楼</strong>
+        <small>YUE ZHEN LOU · 1978</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#menu">菜单</a>
+      <a href="#booking">订座</a>
+      <a href="#stores">门店</a>
+      <a href="#story">老店故事</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <a class="phone" href="tel:02088886666">订座热线 <b>020-8888 6666</b></a>
+      <button class="btn btn-primary" data-goto-booking>立即订座</button>
+      <button class="cart-btn" id="cartBtn" aria-label="打开点餐清单">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">广府老味 · 荔枝木明炉</span>
+      <h1>一盅两件，<br><em>把广州的早晨留住。</em></h1>
+      <p class="lede">1978 年，西关一间骑楼铺。四十六年过去，烧鹅还是那口明炉，虾饺还是现包现蒸。早茶从六点半开市，坐到日头偏西，也不催你走。</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#menu">看看菜单</a>
+        <button class="btn btn-ghost" data-goto-booking>订个位子</button>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>46</dt><dd>年老铺</dd></div>
+        <div><dt>3</dt><dd>家门店</dd></div>
+        <div><dt>68</dt><dd>道常备菜</dd></div>
+        <div><dt>6:30</dt><dd>早茶开市</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <div class="frame" id="heroArt"></div>
+      <div class="hero-badge b1"><b>今日明炉</b>荔枝木烧鹅 · 出炉 11:30</div>
+      <div class="hero-badge b2"><span class="dot-live"></span><b>早茶市</b>6:30 — 11:00 照常</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-2.5 2-4 4-7Z"/><path d="M5 20h14"/></svg>
+      <div><b>荔枝木明炉</b><p>每天三炉，柴火现烧，皮脆到能听见响。</p></div>
+    </div>
+    <div class="strip-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M4 10a2 2 0 0 1 4 0"/><path d="M16 10a2 2 0 0 1 4 0"/><path d="M3 19h18"/><path d="M9 5c0-1 1-1.5 1.5-2"/><path d="M13 5c0-1 1-1.5 1.5-2"/></svg>
+      <div><b>点心现包现蒸</b><p>四位点心师傅，凌晨三点开工，不做隔夜货。</p></div>
+    </div>
+    <div class="strip-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M2 17c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1"/></svg>
+      <div><b>海鲜每日直送</b><p>黄沙码头清晨到货，卖完即止，不冰冻。</p></div>
+    </div>
+  </div>
+</div>
+
+<section class="section menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="left">
+        <span class="sec-tag">Our Menu</span>
+        <h2>菜单</h2>
+        <p>招牌烧腊、手工点心、生猛海鲜、家常小炒，还有一锅慢火老汤。价格按「例」计，两人份左右；标「位」的是单人份。</p>
+      </div>
+      <div class="right">
+        <a class="btn btn-cream" href="tel:02088886666">电话订餐</a>
+      </div>
+    </div>
+    <div class="menu-toolbar reveal">
+      <div class="tabs" id="tabs"></div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜菜名，比如「烧鹅」" autocomplete="off">
+      </div>
+    </div>
+    <div class="dish-grid" id="dishGrid"></div>
+    <div class="menu-note reveal">
+      <span>· 茶位 ¥12/位，可续水</span>
+      <span>· 部分海鲜按时价，下单前会先报当日价</span>
+      <span>· 全店不收服务费</span>
+    </div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="wrap booking-grid">
+    <div class="booking-copy reveal">
+      <span class="sec-tag">Reservation</span>
+      <h2>订个位子，<br>茶先给你泡上。</h2>
+      <p>周末和节假日的位置比较紧，建议提前一天。十人以上、包间、寿宴喜宴，直接打订座热线，我们按你的菜单来配。</p>
+      <ul class="booking-points">
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>提交后 30 分钟内短信确认，不用一直等</span>
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>迟到 20 分钟自动释放，改时间打个电话就行</span>
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>带小孩可以预留宝宝椅，备注里写一句</span>
+        </li>
+      </ul>
+    </div>
+    <div class="form-card reveal">
+      <div id="bookingFormWrap">
+        <h3>在线订座</h3>
+        <p class="sub">填四项就能订，其余可不填。</p>
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fStore">去哪家店</label>
+              <select id="fStore" required>
+                <option value="">请选择门店</option>
+                <option>天河店 · 天河北路</option>
+                <option>越秀店 · 文明路（老铺）</option>
+                <option>深圳南山店 · 海岸城</option>
+              </select>
+              <span class="msg">选一家离你近的店</span>
+            </div>
+            <div class="field">
+              <label for="fDate">哪天来</label>
+              <input id="fDate" type="date" required>
+              <span class="msg">选个日期</span>
+            </div>
+            <div class="field">
+              <label for="fTime">几点</label>
+              <select id="fTime" required>
+                <option value="">选择时段</option>
+                <option>06:30 早茶</option>
+                <option>08:00 早茶</option>
+                <option>10:00 早茶</option>
+                <option>11:30 午市</option>
+                <option>13:00 午市</option>
+                <option>17:30 晚市</option>
+                <option>19:00 晚市</option>
+                <option>20:30 晚市</option>
+              </select>
+              <span class="msg">选个时段</span>
+            </div>
+            <div class="field">
+              <label for="fPeople">几位</label>
+              <select id="fPeople" required>
+                <option value="">人数</option>
+                <option>1 位</option><option>2 位</option><option>3 位</option>
+                <option>4 位</option><option>5 位</option><option>6 位</option>
+                <option>7 位</option><option>8 位</option><option>10 位以上（电话）</option>
+              </select>
+              <span class="msg">选一下人数</span>
+            </div>
+            <div class="field">
+              <label for="fName">怎么称呼</label>
+              <input id="fName" type="text" placeholder="陈先生 / 阿玲" required>
+              <span class="msg">写个称呼</span>
+            </div>
+            <div class="field">
+              <label for="fPhone">手机号</label>
+              <input id="fPhone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11" required>
+              <span class="msg">手机号要 11 位</span>
+            </div>
+            <div class="field full">
+              <label for="fNote">备注（可不填）</label>
+              <input id="fNote" type="text" placeholder="宝宝椅 / 靠窗 / 有老人 / 忌口">
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">提交订座</button>
+          <p class="form-note">演示站点：提交不会真的发出去，只在本页显示结果。</p>
+        </form>
+      </div>
+      <div class="success" id="bookingSuccess">
+        <div class="tick">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3>位子留好了</h3>
+        <p id="successText"></p>
+        <div class="code" id="successCode"></div>
+        <button type="button" id="againBtn">再订一桌</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stores">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="left">
+        <span class="sec-tag">Locations</span>
+        <h2>三家门店</h2>
+        <p>老铺在文明路骑楼底下，桌子还是那张酸枝木的。天河和南山店新一些，早茶市一样六点半开。</p>
+      </div>
+    </div>
+    <div class="store-grid" id="storeGrid"></div>
+  </div>
+</section>
+
+<section class="section story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-art reveal" id="storyArt"></div>
+    <div class="story-text reveal">
+      <span class="sec-tag">Since 1978</span>
+      <h2>一间骑楼铺，<br>守了四十六年。</h2>
+      <p>1978 年，陈伯在文明路支起四张桌，卖烧鹅饭和生滚粥。那时候没招牌，熟客就叫它「骑楼底那家」。</p>
+      <p>后来儿子接手，把明炉从后巷搬到门口，客人看着烧、看着斩。再后来孙子从厨房学徒做起，先把点心这块补上——虾饺的皮要擀到透光，一只十三褶，多一褶少一褶师傅都要重来。</p>
+      <p>我们没开很多店，也没做加盟。三家，够了。能把每一炉烧鹅、每一笼虾饺看住，比开三十家难。</p>
+      <ul class="timeline">
+        <li><b>1978</b><span>文明路骑楼铺开张，四张桌。</span></li>
+        <li><b>1996</b><span>明炉搬到门口，荔枝木现烧现斩。</span></li>
+        <li><b>2012</b><span>点心部独立，四位师傅专做手工点心。</span></li>
+        <li><b>2024</b><span>深圳南山店开张，早茶市照样六点半。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="left">
+        <span class="sec-tag">Guest Book</span>
+        <h2>客人怎么说</h2>
+        <p>大众点评 4.8 分，一万两千条评价。挑了几条，好的坏的都留着。</p>
+      </div>
+    </div>
+    <div class="review-grid" id="reviewGrid"></div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center">
+      <div class="left" style="margin:0 auto">
+        <span class="sec-tag">FAQ</span>
+        <h2>常被问到的几件事</h2>
+      </div>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#home">
+          <span class="brand-mark">粤</span>
+          <span class="brand-text"><strong>粤珍楼</strong><small>YUE ZHEN LOU · 1978</small></span>
+        </a>
+        <p class="about">广州西关起家，做烧腊、点心和老火汤。三家店，一口明炉。</p>
+      </div>
+      <div>
+        <h4>逛一逛</h4>
+        <ul>
+          <li><a href="#menu">菜单</a></li>
+          <li><a href="#booking">在线订座</a></li>
+          <li><a href="#stores">门店地址</a></li>
+          <li><a href="#story">老店故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="tel:02088886666">020-8888 6666</a></li>
+          <li><a href="mailto:hello@yuezhenlou.cn">hello@yuezhenlou.cn</a></li>
+          <li><a href="#faq">包间与宴席</a></li>
+          <li><a href="#faq">招聘信息</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>新菜先通知你</h4>
+        <p class="about">每月一封，只写当季新菜和明炉出炉时间，不发广告。</p>
+        <form class="sub-form" id="subForm">
+          <input type="email" placeholder="你的邮箱" required>
+          <button type="submit">订阅</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 粤珍楼餐饮管理有限公司 · 粤ICP备 0000000 号</span>
+      <span>本站为演示站点，菜品图片为插画示意</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="点餐清单">
+  <div class="drawer-head">
+    <h3>点餐清单</h3>
+    <button class="close" id="drawerClose" aria-label="关闭">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>合计（未含茶位）</span><b id="cartTotal">¥0</b></div>
+    <p class="note">到店出示清单即可，也可直接报给服务员。</p>
+    <button class="btn btn-primary" id="checkoutBtn">确认这份清单</button>
+  </div>
+</aside>
+
+<div class="modal" id="dishModal" role="dialog" aria-modal="true">
+  <div class="mask" data-close-modal></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal aria-label="关闭">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-art" id="modalArt"></div>
+    <div class="modal-info" id="modalInfo"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">已加入清单</span>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ============ 数据 ============ */
+const DISHES = [
+  {id:'goose', name:'荔枝木烧鹅', en:'Roast Goose', cat:'烧腊', price:128, unit:'例', badge:'招牌',
+   desc:'整只荔枝木明炉烧足 50 分钟，皮起琥珀色小泡，斩件时能听见脆响。配酸梅酱。',
+   ing:'黑鬃鹅、荔枝木、八角、陈皮、酸梅酱', method:'明炉炭烧', tea:'普洱', art:{type:'plate', pal:['#4a1c16','#7d2f22','#c9743c','#f3d9b0']}},
+
+  {id:'charsiu', name:'蜜汁叉烧', en:'Char Siu', cat:'烧腊', price:68, unit:'例',
+   desc:'梅头肉腌一夜，挂炉烤到边缘微焦，刷两道麦芽糖。半肥瘦最好吃。',
+   ing:'梅头肉、麦芽糖、海鲜酱、玫瑰露', method:'挂炉明火', tea:'乌龙', art:{type:'plate', pal:['#5a1f18','#8f3626','#cf7a44','#f7e2c0']}},
+
+  {id:'chicken', name:'白切鸡', en:'Poached Chicken', cat:'烧腊', price:88, unit:'半只',
+   desc:'清远走地鸡，虾眼水浸熟，过冰水收皮。姜葱蓉现舂，鸡味够浓。',
+   ing:'清远鸡、姜、葱、花生油、盐', method:'浸煮过冷河', tea:'铁观音', art:{type:'plate', pal:['#4a4626','#756f36','#dfbb63','#fdf3d6']}},
+
+  {id:'siumei', name:'脆皮火腩', en:'Crispy Pork Belly', cat:'烧腊', price:72, unit:'例', badge:'限量',
+   desc:'带皮五花，皮上扎孔风干四小时，烤到起砂。每天只做两盘。',
+   ing:'五花肉、粗盐、五香粉、白醋', method:'高温烤皮', tea:'普洱', art:{type:'plate', pal:['#4a2318','#8a4026','#d99551','#fbe8c8']}},
+
+  {id:'hargow', name:'虾饺皇', en:'Shrimp Dumpling', cat:'点心', price:38, unit:'笼 · 4 只', badge:'必点',
+   desc:'澄面皮擀到透光，一只十三褶。里头整只鲜虾，咬开有汁。',
+   ing:'鲜虾、澄面、猪油、笋粒', method:'现包现蒸 6 分钟', tea:'菊普', art:{type:'basket', pal:['#2d3b33','#4f6f5b','#f0c4a8','#fff5e6']}},
+
+  {id:'siumai', name:'干蒸烧卖', en:'Pork Siu Mai', cat:'点心', price:32, unit:'笼 · 4 只',
+   desc:'猪肉手切成粒，不加粉。顶上一点蟹子，蒸出来弹牙。',
+   ing:'猪腿肉、虾仁、香菇、蟹子', method:'竹笼旺火', tea:'菊普', art:{type:'basket', pal:['#3a2f22','#6b5236','#e0a95e','#fff3dc']}},
+
+  {id:'liusha', name:'流沙包', en:'Custard Bun', cat:'点心', price:28, unit:'笼 · 3 只', badge:'趁热',
+   desc:'咸蛋黄加牛油做馅，掰开会流。上桌别急着咬，先吹一下。',
+   ing:'咸蛋黄、牛油、奶粉、低筋粉', method:'二次发酵后蒸', tea:'普洱', art:{type:'basket', pal:['#3a3020','#7a5e2e','#f2c85a','#fff8e2']}},
+
+  {id:'phoenix', name:'豉汁凤爪', en:'Chicken Feet', cat:'点心', price:30, unit:'笼',
+   desc:'先炸后焖再蒸，皮皱肉烂，一抿就脱骨。底下垫两片腐竹吸汁。',
+   ing:'鸡爪、豆豉、蒜、腐竹', method:'炸焖蒸三道', tea:'菊普', art:{type:'basket', pal:['#3b2218','#6b3a24','#b5623a','#ffe9cc']}},
+
+  {id:'cheungfun', name:'鲜虾肠粉', en:'Rice Noodle Roll', cat:'点心', price:36, unit:'碟',
+   desc:'米浆现磨，抽屉式蒸炉拉出来薄得能看见虾。淋一勺现调甜豉油。',
+   ing:'粘米浆、鲜虾、生菜、甜豉油', method:'抽屉蒸', tea:'菊普', art:{type:'plate', pal:['#2b3a35','#4e6a5e','#f2d9c4','#fffaf0']}},
+
+  {id:'grouper', name:'清蒸东星斑', en:'Steamed Grouper', cat:'海鲜', price:328, unit:'条 · 约 1 斤', badge:'时价',
+   desc:'码头当日货，豉油皇配葱丝，蒸 8 分钟。蒸过头一分就老，师傅盯着表。',
+   ing:'东星斑、葱、姜、蒸鱼豉油', method:'旺火清蒸', tea:'香片', art:{type:'plate', pal:['#1f3a3f','#2f5f66','#e07a5f','#fdf1e4']}},
+
+  {id:'crab', name:'姜葱焗蟹', en:'Ginger Scallion Crab', cat:'海鲜', price:188, unit:'例',
+   desc:'肉蟹斩件走油，姜葱爆香后焗到收汁。汁别浪费，叫碗白饭拌。',
+   ing:'肉蟹、老姜、青葱、花雕', method:'走油后焗', tea:'乌龙', art:{type:'pot', pal:['#3a2a1a','#7a4326','#e08a3c','#ffeccf']}},
+
+  {id:'shrimp', name:'白灼基围虾', en:'Boiled Prawns', cat:'海鲜', price:118, unit:'例',
+   desc:'水里只放姜片和盐，灼到刚转红就捞。蘸酱油小米辣，吃的是鲜甜。',
+   ing:'基围虾、姜片、生抽', method:'白灼', tea:'香片', art:{type:'plate', pal:['#2a3a40','#466b73','#ef8a5c','#fff2e2']}},
+
+  {id:'noodle', name:'干炒牛河', en:'Beef Chow Fun', cat:'小炒', price:58, unit:'例', badge:'考验火候',
+   desc:'河粉不粘不碎，条条上色，盘底不见油。牛肉现腌，豆芽最后下。',
+   ing:'河粉、牛肉、银芽、韭黄、生抽', method:'猛火快炒', tea:'普洱', art:{type:'plate', pal:['#3a2a1c','#6b4a28','#c98b3e','#f7e6c4']}},
+
+  {id:'clam', name:'豉椒炒蚬', en:'Clams in Black Bean', cat:'小炒', price:48, unit:'例',
+   desc:'蚬提前吐沙一夜，豆豉蒜蓉辣椒爆锅，开口就起。配啤酒最好。',
+   ing:'花蚬、豆豉、指天椒、紫苏', method:'爆炒', tea:'乌龙', art:{type:'plate', pal:['#25302b','#43564b','#8a7a4a','#f2ecd8']}},
+
+  {id:'gulou', name:'咕噜肉', en:'Sweet & Sour Pork', cat:'小炒', price:62, unit:'例',
+   desc:'肥瘦相间，裹薄浆炸两遍，菠萝青红椒兜匀。酸甜得干净，不挂糊。',
+   ing:'梅头肉、菠萝、青红椒、山楂汁', method:'复炸后兜汁', tea:'香片', art:{type:'plate', pal:['#3d2320','#7a3b2a','#e07f4a','#ffe3c4']}},
+
+  {id:'soup', name:'霸王花猪骨汤', en:'Night Blooming Soup', cat:'汤羹', price:48, unit:'煲',
+   desc:'霸王花、猪骨、蜜枣，慢火三小时。清润不油腻，秋天喝最舒服。',
+   ing:'霸王花、猪脊骨、蜜枣、南北杏', method:'慢火三小时', tea:'—', art:{type:'bowl', pal:['#332a20','#5e4a30','#c9a05c','#fdf0d8']}},
+
+  {id:'fishmaw', name:'花胶炖鸡', en:'Fish Maw Chicken Soup', cat:'汤羹', price:98, unit:'位', badge:'预订',
+   desc:'花胶提前两天发好，与老鸡同炖四小时，汤色奶白。需提前一天订。',
+   ing:'花胶、老母鸡、瑶柱、姜', method:'隔水炖四小时', tea:'—', art:{type:'bowl', pal:['#33281c','#60503a','#d8b26a','#fff6de']}},
+
+  {id:'pudding', name:'姜撞奶', en:'Ginger Milk Curd', cat:'甜品茶饮', price:26, unit:'碗',
+   desc:'水牛奶撞进姜汁，静置五分钟凝住。勺子放上去不沉，才算成。',
+   ing:'水牛奶、老姜汁、白糖', method:'热撞冷凝', tea:'—', art:{type:'cup', pal:['#3a3328','#6b6151','#f5e6c8','#fffdf6']}},
+
+  {id:'mango', name:'杨枝甘露', en:'Mango Pomelo Sago', cat:'甜品茶饮', price:32, unit:'碗',
+   desc:'芒果打底，柚子肉手拆，西米煮到中间一点白。冰镇后上。',
+   ing:'芒果、沙田柚、西米、椰浆', method:'冰镇', tea:'—', art:{type:'cup', pal:['#3a3020','#7a5f26','#f2c14a','#fff9e6']}},
+
+  {id:'redbean', name:'陈皮红豆沙', en:'Red Bean Soup', cat:'甜品茶饮', price:22, unit:'碗',
+   desc:'十年新会陈皮，红豆煮到起沙。老广的收尾，甜而不腻。',
+   ing:'红豆、新会陈皮、冰糖', method:'慢火煮沙', tea:'—', art:{type:'cup', pal:['#3a241e','#6b3a2c','#a8483a','#ffe8dc']}},
+
+  {id:'tea', name:'菊普茶位', en:'Chrysanthemum Pu-erh', cat:'甜品茶饮', price:12, unit:'位',
+   desc:'菊花配普洱，解腻。一壶可续水，坐一下午也行。',
+   ing:'杭菊、熟普', method:'盖碗冲泡', tea:'—', art:{type:'cup', pal:['#2f2a1c','#5a4d2a','#c9a24a','#fdf4dc']}}
+];
+
+const CATS = ['全部','烧腊','点心','海鲜','小炒','汤羹','甜品茶饮'];
+
+const STORES = [
+  {name:'越秀店 · 老铺', tag:'1978 年开业', addr:'广州市越秀区文明路 168 号骑楼地下（近北京路）',
+   hours:'早茶 06:30–11:00 / 午市 11:00–14:30 / 晚市 17:00–21:30', phone:'020-8333 1978', seats:'86 个座位 · 2 个包间'},
+  {name:'天河店', tag:'2016 年开业', addr:'广州市天河区天河北路 233 号中信广场 B1 层',
+   hours:'早茶 06:30–11:00 / 午市 11:00–14:30 / 晚市 17:00–22:00', phone:'020-8888 6666', seats:'140 个座位 · 4 个包间'},
+  {name:'深圳南山店', tag:'2024 年开业', addr:'深圳市南山区文心五路 33 号海岸城 L3',
+   hours:'早茶 07:00–11:00 / 午市 11:00–14:30 / 晚市 17:00–22:00', phone:'0755-8666 2024', seats:'120 个座位 · 3 个包间'}
+];
+
+const REVIEWS = [
+  {stars:5, text:'烧鹅是真的脆，斩的时候那个声音隔着两张桌都听见。酸梅酱调得比自己家做的淡一点，刚好不抢鹅味。工作日中午来不用等。', name:'梁小姐', meta:'天河店 · 常客', av:'梁'},
+  {stars:5, text:'带我爸妈来喝早茶，六点半到的，已经坐了一半。虾饺十三褶不是吹的，皮薄到能看见里面虾的颜色。老人家说像四十年前的味道。', name:'周先生', meta:'越秀店 · 2026.10', av:'周'},
+  {stars:4, text:'菜都好，就是周末晚市等位久了点，等了四十分钟。干炒牛河镬气足，盘底不油，这点很难得。建议提前订位。', name:'阿May', meta:'南山店 · 2026.09', av:'M'}
+];
+
+const FAQS = [
+  {q:'需要提前订位吗？', a:'平时工作日中午基本不用等；周末和节假日建议提前一天，尤其是早茶市 8 点到 10 点这一段。十人以上或要包间，请直接打订座热线 020-8888 6666，我们按你的预算配菜单。'},
+  {q:'早茶几点开市？可以坐到几点？', a:'越秀店和天河店 06:30 开市，南山店 07:00。早茶市到 11:00，但不会赶人——11 点后转午市，照常可以点心和炒菜。下午两点半到五点是休息时间。'},
+  {q:'海鲜是时价，怎么算钱？', a:'每日码头到货，价格随行就市。点单时服务员会先报当日每斤价格和这条大概多重，你确认了我们才下厨，不会先做了再说价钱。东星斑、花胶炖鸡这类需要提前一天订。'},
+  {q:'有停车位吗？带小孩方便吗？', a:'天河店在中信广场 B1，商场停车首两小时免费；越秀店老城区车位紧张，建议坐地铁到北京路站 B 出口步行 5 分钟；南山店海岸城地下车库。三家店都有宝宝椅和儿童餐具，订位时备注一句就行。'}
+];
+
+/* ============ 插画生成 ============ */
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let t=seed>>>0;return function(){t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}}
+
+function blobs(n, cx, cy, rx, ry, colors, seed, size){
+  const r = rng(seed); let out='';
+  for(let i=0;i<n;i++){
+    const a = r()*Math.PI*2, d = Math.sqrt(r())*0.86;
+    const x = cx + Math.cos(a)*rx*d, y = cy + Math.sin(a)*ry*d;
+    const s = size*(0.68 + r()*0.75);
+    const c = colors[Math.floor(r()*colors.length)];
+    out += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(s*1.12).toFixed(1)}" ry="${s.toFixed(1)}" fill="${c}" opacity="${(0.72+r()*0.28).toFixed(2)}"/>`;
+  }
+  return out;
+}
+
+function dishArt(d, big){
+  const seed = hashStr(d.name);
+  const p = d.art.pal, uid = 'a'+seed;
+  const r = rng(seed+7);
+  const light = ['#fdf6e6','#fff8ea','#fbeed8'][seed%3];
+  let inner = '';
+
+  if(d.art.type==='basket'){
+    // 蒸笼
+    inner += `<rect x="58" y="66" width="284" height="150" rx="16" fill="${p[3]}" opacity=".92"/>`;
+    inner += `<rect x="58" y="66" width="284" height="18" rx="9" fill="${p[3]}"/>`;
+    for(let i=0;i<5;i++){
+      inner += `<line x1="${72+i*62}" y1="84" x2="${72+i*62}" y2="208" stroke="${p[1]}" stroke-width="1.4" opacity=".22"/>`;
+    }
+    // 点心
+    for(let i=0;i<3;i++){
+      const cx = 140+i*60, cy = 140+((i%2)?8:-6);
+      inner += `<ellipse cx="${cx}" cy="${cy+18}" rx="34" ry="9" fill="${p[1]}" opacity=".16"/>`;
+      inner += `<path d="M${cx-30} ${cy+14} Q${cx-26} ${cy-16} ${cx} ${cy-22} Q${cx+26} ${cy-16} ${cx+30} ${cy+14} Z" fill="${p[2]}"/>`;
+      inner += `<path d="M${cx-30} ${cy+14} Q${cx} ${cy+26} ${cx+30} ${cy+14}" fill="${p[3]}" opacity=".9"/>`;
+      inner += `<circle cx="${cx}" cy="${cy-14}" r="4" fill="${light}" opacity=".85"/>`;
+    }
+    inner += `<rect x="58" y="196" width="284" height="20" rx="8" fill="${p[1]}" opacity=".5"/>`;
+  } else if(d.art.type==='bowl'){
+    // 汤碗
+    inner += `<path d="M96 132 Q96 208 200 208 Q304 208 304 132 Z" fill="${p[3]}"/>`;
+    inner += `<ellipse cx="200" cy="132" rx="104" ry="40" fill="${p[2]}"/>`;
+    inner += `<ellipse cx="200" cy="132" rx="92" ry="33" fill="${p[1]}" opacity=".85"/>`;
+    inner += blobs(11,200,132,80,26,[p[2],light,p[0]],seed+3,7);
+    inner += `<ellipse cx="168" cy="120" rx="26" ry="8" fill="${light}" opacity=".28" transform="rotate(-8 168 120)"/>`;
+    for(let i=0;i<3;i++){
+      const x = 168+i*32;
+      inner += `<path d="M${x} 100 q6 -14 -2 -24 q-8 -10 0 -20" stroke="${light}" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>`;
+    }
+  } else if(d.art.type==='cup'){
+    // 甜品碗
+    inner += `<ellipse cx="200" cy="196" rx="82" ry="16" fill="${p[1]}" opacity=".18"/>`;
+    inner += `<path d="M130 118 Q136 196 200 196 Q264 196 270 118 Z" fill="${p[3]}"/>`;
+    inner += `<ellipse cx="200" cy="118" rx="70" ry="26" fill="${p[2]}"/>`;
+    inner += `<ellipse cx="200" cy="118" rx="60" ry="20" fill="${p[2]}" opacity=".9"/>`;
+    inner += blobs(9,200,118,52,15,[light,p[3]],seed+11,8);
+    inner += `<ellipse cx="182" cy="110" rx="18" ry="6" fill="#fff" opacity=".45"/>`;
+  } else if(d.art.type==='pot'){
+    // 砂锅
+    inner += `<ellipse cx="200" cy="200" rx="104" ry="16" fill="${p[0]}" opacity=".22"/>`;
+    inner += `<path d="M104 120 Q104 196 200 196 Q296 196 296 120 Z" fill="${p[1]}"/>`;
+    inner += `<rect x="96" y="104" width="208" height="24" rx="12" fill="${p[1]}"/>`;
+    inner += `<ellipse cx="200" cy="110" rx="92" ry="22" fill="${p[2]}"/>`;
+    inner += blobs(10,200,110,70,15,[p[3],p[2],light],seed+5,9);
+    inner += `<path d="M118 96 q10 -18 -2 -30" stroke="${light}" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+    inner += `<path d="M278 96 q10 -18 -2 -30" stroke="${light}" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  } else {
+    // 圆盘
+    inner += `<ellipse cx="200" cy="152" rx="126" ry="82" fill="${p[0]}" opacity=".16"/>`;
+    inner += `<ellipse cx="200" cy="146" rx="120" ry="76" fill="${p[3]}"/>`;
+    inner += `<ellipse cx="200" cy="146" rx="118" ry="74" fill="none" stroke="${p[1]}" stroke-width="1.2" opacity=".25"/>`;
+    inner += `<ellipse cx="200" cy="148" rx="94" ry="58" fill="${p[2]}" opacity=".92"/>`;
+    inner += blobs(14,200,148,78,46,[p[2],p[3],p[1]],seed+2,10);
+    inner += blobs(4,200,148,60,34,[light],seed+21,5);
+    inner += `<ellipse cx="164" cy="128" rx="30" ry="10" fill="#fff" opacity=".18" transform="rotate(-10 164 128)"/>`;
+  }
+
+  return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg${uid}" cx="50%" cy="28%" r="78%">
+        <stop offset="0%" stop-color="${p[1]}"/>
+        <stop offset="100%" stop-color="${p[0]}"/>
+      </radialGradient>
+      <linearGradient id="cloth${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity=".12"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="260" fill="url(#bg${uid})"/>
+    <rect width="400" height="260" fill="url(#cloth${uid})"/>
+    <g opacity=".10" stroke="#fff" stroke-width="1">
+      <line x1="40" y1="0" x2="40" y2="260"/><line x1="360" y1="0" x2="360" y2="260"/>
+      <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="220" x2="400" y2="220"/>
+    </g>
+    ${inner}
+    <rect width="400" height="260" fill="none"/>
+  </svg>`;
+}
+
+/* ============ 渲染菜单 ============ */
+const grid = document.getElementById('dishGrid');
+const tabsEl = document.getElementById('tabs');
+let curCat = '全部', keyword = '';
+
+function renderTabs(){
+  tabsEl.innerHTML = CATS.map(c=>`<button class="tab ${c===curCat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+}
+function renderMenu(){
+  const kw = keyword.trim();
+  const list = DISHES.filter(d=>{
+    const okCat = curCat==='全部' || d.cat===curCat;
+    const okKw = !kw || d.name.includes(kw) || d.cat.includes(kw) || d.ing.includes(kw) || d.desc.includes(kw);
+    return okCat && okKw;
+  });
+  if(!list.length){
+    grid.innerHTML = `<div class="empty">没找到「${kw}」，换个词试试？比如「虾」「点心」「汤」。</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((d,i)=>`
+    <article class="card" style="animation-delay:${i*30}ms">
+      <div class="card-art" data-open="${d.id}" role="button" tabindex="0" aria-label="看看${d.name}">
+        ${d.badge?`<span class="badge">${d.badge}</span>`:''}
+        ${dishArt(d)}
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <div>
+            <h3>${d.name}</h3>
+            <span class="en">${d.en}</span>
+          </div>
+          <span class="price">¥${d.price}<small>/${d.unit.split(' ')[0]}</small></span>
+        </div>
+        <p class="card-desc">${d.desc}</p>
+        <div class="card-foot">
+          <span class="chip">${d.cat}</span>
+          <button class="add" data-add="${d.id}">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            加入
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+tabsEl.addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  curCat = b.dataset.cat; renderTabs(); renderMenu();
+});
+document.getElementById('searchInput').addEventListener('input', e=>{
+  keyword = e.target.value; renderMenu();
+});
+grid.addEventListener('click', e=>{
+  const addBtn = e.target.closest('[data-add]');
+  if(addBtn){ addToCart(addBtn.dataset.add); return; }
+  const openEl = e.target.closest('[data-open]');
+  if(openEl){ openDish(openEl.dataset.open); }
+});
+
+/* ============ 购物车 ============ */
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem('yzl_cart')||'{}') }catch(e){ cart='{}' }
+
+const cartBody = document.getElementById('cartBody');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartCountEl = document.getElementById('cartCount');
+const cartBtn = document.getElementById('cartBtn');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+
+function saveCart(){ try{ localStorage.setItem('yzl_cart', JSON.stringify(cart)) }catch(e){} }
+
+function addToCart(id){
+  cart[id] = (cart[id]||0)+1;
+  saveCart(); updateCart();
+  const d = DISHES.find(x=>x.id===id);
+  toast(`已加入：${d.name}`);
+  cartBtn.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+}
+function setQty(id, delta){
+  if(!cart[id]) return;
+  cart[id] += delta;
+  if(cart[id]<=0) delete cart[id];
+  saveCart(); updateCart();
+}
+function updateCart(){
+  const ids = Object.keys(cart);
+  const totalQty = ids.reduce((s,k)=>s+cart[k],0);
+  cartCountEl.textContent = totalQty;
+  cartCountEl.classList.toggle('show', totalQty>0);
+
+  if(!ids.length){
+    cartBody.innerHTML = `<div class="cart-empty">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg><br>还没点东西。<br>去菜单里挑几样，点「加入」就行。</div>`;
+    cartTotalEl.textContent = '¥0';
+    return;
+  }
+  let total = 0;
+  cartBody.innerHTML = ids.map(id=>{
+    const d = DISHES.find(x=>x.id===id); if(!d) return '';
+    const sum = d.price*cart[id]; total += sum;
+    return `<div class="cart-item">
+      <div class="thumb">${dishArt(d)}</div>
+      <div class="info">
+        <b>${d.name}</b><span>¥${d.price} / ${d.unit}</span>
+        <div class="line">
+          <div class="qty">
+            <button data-q="-1" data-id="${id}" aria-label="减一份">−</button>
+            <span>${cart[id]}</span>
+            <button data-q="1" data-id="${id}" aria-label="加一份">+</button>
+          </div>
+          <span class="sum">¥${sum}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  cartTotalEl.textContent = '¥'+total;
+}
+cartBody.addEventListener('click', e=>{
+  const b = e.target.closest('[data-q]'); if(!b) return;
+  setQty(b.dataset.id, Number(b.dataset.q));
+});
+cartBtn.addEventListener('click', ()=>{ drawer.classList.add('on'); overlay.classList.add('on'); document.body.style.overflow='hidden'; });
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+function closeDrawer(){ drawer.classList.remove('on'); overlay.classList.remove('on'); document.body.style.overflow=''; }
+overlay.addEventListener('click', closeDrawer);
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  const ids = Object.keys(cart);
+  if(!ids.length){ toast('清单还是空的'); return; }
+  const total = ids.reduce((s,k)=>s + DISHES.find(d=>d.id===k).price*cart[k], 0);
+  toast(`清单已记录，共 ${ids.reduce((s,k)=>s+cart[k],0)} 件 · ¥${total}`);
+  closeDrawer();
+});
+
+/* ============ 菜品弹窗 ============ */
+const modal = document.getElementById('dishModal');
+function openDish(id){
+  const d = DISHES.find(x=>x.id===id); if(!d) return;
+  document.getElementById('modalArt').innerHTML = dishArt(d);
+  document.getElementById('modalInfo').innerHTML = `
+    <h3>${d.name}</h3>
+    <span class="en">${d.en} · ${d.cat}</span>
+    <div class="price">¥${d.price}<small style="font-size:12px;color:var(--muted);font-family:var(--sans)"> / ${d.unit}</small></div>
+    <p class="desc">${d.desc}</p>
+    <dl class="modal-meta">
+      <div><dt>用料</dt><dd>${d.ing}</dd></div>
+      <div><dt>做法</dt><dd>${d.method}</dd></div>
+      <div><dt>配茶</dt><dd>${d.tea==='—'?'不配茶，单吃正好':d.tea}</dd></div>
+    </dl>
+    <button class="btn btn-primary" data-add="${d.id}" style="margin-top:24px">加入清单 · ¥${d.price}</button>
+  `;
+  modal.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeDish(){ modal.classList.remove('on'); document.body.style.overflow=''; }
+document.querySelectorAll('[data-close-modal]').forEach(el=>el.addEventListener('click', closeDish));
+document.getElementById('modalInfo').addEventListener('click', e=>{
+  const b = e.target.closest('[data-add]');
+  if(b){ addToCart(b.dataset.add); closeDish(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeDish(); closeDrawer(); }
+});
+
+/* ============ 门店 ============ */
+function skyline(i){
+  const p = [['#e8d8bb','#c9a05c'],['#dce3d8','#8fa891'],['#e6d3c4','#c08a70']][i%3];
+  const seed = 100+i*37;
+  const r = rng(seed);
+  let b = '';
+  for(let x=0;x<12;x++){
+    const w = 18+r()*16, h = 22+r()*48, y = 80-h;
+    b += `<rect x="${x*34+4}" y="${y}" width="${w}" height="${h}" fill="${p[1]}" opacity="${.25+r()*.4}"/>`;
+  }
+  return `<svg viewBox="0 0 400 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="80" fill="${p[0]}"/>
+    ${b}
+    <circle cx="${70+i*120}" cy="26" r="14" fill="#fff" opacity=".55"/>
+  </svg>`;
+}
+document.getElementById('storeGrid').innerHTML = STORES.map((s,i)=>`
+  <div class="store reveal">
+    <div class="skyline">${skyline(i)}</div>
+    <h3>${s.name} ${i===0?'<span class="flag">老铺</span>':''}</h3>
+    <p class="addr">${s.addr}</p>
+    <dl>
+      <dt>营业</dt><dd>${s.hours}</dd>
+      <dt>电话</dt><dd>${s.phone}</dd>
+      <dt>座位</dt><dd>${s.seats}</dd>
+    </dl>
+    <button class="btn btn-cream store-btn" data-goto-booking>订这家的位子</button>
+  </div>
+`).join('');
+
+/* ============ 评价 ============ */
+document.getElementById('reviewGrid').innerHTML = REVIEWS.map(r=>`
+  <div class="review reveal">
+    <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+    <blockquote>「${r.text}」</blockquote>
+    <div class="who">
+      <span class="avatar">${r.av}</span>
+      <div><b>${r.name}</b><small>${r.meta}</small></div>
+    </div>
+  </div>
+`).join('');
+
+/* ============ FAQ ============ */
+document.getElementById('faqList').innerHTML = FAQS.map((f,i)=>`
+  <div class="qa">
+    <button type="button"><span class="idx">0${i+1}</span>${f.q}<span class="plus"></span></button>
+    <div class="ans"><p>${f.a}</p></div>
+  </div>
+`).join('');
+document.getElementById('faqList').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  const qa = btn.parentElement;
+  const wasOn = qa.classList.contains('on');
+  document.querySelectorAll('.qa').forEach(x=>x.classList.remove('on'));
+  if(!wasOn) qa.classList.add('on');
+});
+
+/* ============ 订座 ============ */
+const bookingForm = document.getElementById('bookingForm');
+const fDate = document.getElementById('fDate');
+const today = new Date();
+const iso = d=>d.toISOString().slice(0,10);
+fDate.min = iso(today);
+fDate.value = iso(new Date(today.getTime()+86400000));
+
+bookingForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const checks = [
+    ['fStore', v=>!!v],
+    ['fDate', v=>!!v],
+    ['fTime', v=>!!v],
+    ['fPeople', v=>!!v],
+    ['fName', v=>v.trim().length>0],
+    ['fPhone', v=>/^1[3-9]\d{9}$/.test(v.trim())]
+  ];
+  let ok = true, firstBad = null;
+  checks.forEach(([id,test])=>{
+    const el = document.getElementById(id);
+    const wrap = el.closest('.field');
+    const good = test(el.value);
+    wrap.classList.toggle('err', !good);
+    if(!good){ ok = false; if(!firstBad) firstBad = el; }
+  });
+  if(!ok){ firstBad.focus(); return; }
+
+  const store = document.getElementById('fStore').value;
+  const date = document.getElementById('fDate').value.replace(/-/g,'/');
+  const time = document.getElementById('fTime').value;
+  const people = document.getElementById('fPeople').value;
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const code = 'YZ' + String(Math.floor(Math.random()*9000)+1000);
+
+  document.getElementById('successText').innerHTML =
+    `${name}，${date} ${time}，${people.split(' ')[0]} 位<br>${store}<br>确认短信会发到 ${phone.slice(0,3)}****${phone.slice(-4)}`;
+  document.getElementById('successCode').textContent = '取号 ' + code;
+  document.getElementById('bookingFormWrap').style.display = 'none';
+  const s = document.getElementById('bookingSuccess');
+  s.classList.add('on');
+  s.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.querySelectorAll('#bookingForm input, #bookingForm select').forEach(el=>{
+  el.addEventListener('input', ()=>el.closest('.field').classList.remove('err'));
+  el.addEventListener('change', ()=>el.closest('.field').classList.remove('err'));
+});
+document.getElementById('againBtn').addEventListener('click', ()=>{
+  bookingForm.reset();
+  fDate.value = iso(new Date(Date.now()+86400000));
+  document.getElementById('bookingSuccess').classList.remove('on');
+  document.getElementById('bookingFormWrap').style.display = '';
+});
+
+/* ============ 顶部与滚动 ============ */
+const header = document.getElementById('siteHeader');
+const toTop = document.getElementById('toTop');
+const navLinks = [...document.querySelectorAll('.nav a')];
+const sections = navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+function onScroll(){
+  const y = window.scrollY;
+  header.classList.toggle('scrolled', y > 20);
+  toTop.classList.toggle('on', y > 600);
+  let cur = '';
+  sections.forEach(s=>{ if(s.getBoundingClientRect().top <= 140) cur = '#'+s.id; });
+  navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===cur));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+toTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const hamburger = document.getElementById('hamburger');
+const nav = document.getElementById('nav');
+hamburger.addEventListener('click', ()=>nav.classList.toggle('on'));
+nav.addEventListener('click', e=>{ if(e.target.tagName==='A') nav.classList.remove('on'); });
+
+document.querySelectorAll('[data-goto-booking]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>document.getElementById('fStore').focus({preventScroll:true}), 600);
+  });
+});
+
+/* ============ 进场动画 ============ */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ 订阅 ============ */
+document.getElementById('subForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  if(!input.value.includes('@')){ toast('邮箱好像不太对'); return; }
+  toast('订阅好了，下月新菜通知你');
+  input.value = '';
+});
+
+/* ============ toast ============ */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ============ 首屏插图 ============ */
+document.getElementById('heroArt').innerHTML = dishArt(DISHES[0], true);
+document.getElementById('storyArt').innerHTML = `
+<svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e6cd"/><stop offset="100%" stop-color="#e3cfa8"/>
+    </linearGradient>
+    <linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b3a33"/><stop offset="100%" stop-color="#16211c"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="420" fill="url(#sg1)"/>
+  <g opacity=".35" stroke="#9c7d45" stroke-width="1">
+    ${Array.from({length:9},(_,i)=>`<line x1="${i*64}" y1="0" x2="${i*64}" y2="420"/>`).join('')}
+  </g>
+  <rect x="0" y="300" width="520" height="120" fill="#c9ab7a" opacity=".55"/>
+  <rect x="46" y="86" width="428" height="228" rx="6" fill="#fff" opacity=".55"/>
+  <rect x="66" y="106" width="388" height="188" rx="4" fill="url(#sg2)"/>
+  <circle cx="150" cy="176" r="42" fill="#f0c25e" opacity=".9"/>
+  <g fill="#f7ecd4" opacity=".9">
+    <rect x="214" y="150" width="86" height="6" rx="3"/>
+    <rect x="214" y="170" width="140" height="6" rx="3"/>
+    <rect x="214" y="190" width="110" height="6" rx="3"/>
+    <rect x="214" y="210" width="150" height="6" rx="3"/>
+    <rect x="214" y="230" width="70" height="6" rx="3"/>
+  </g>
+  <g fill="#b98a3e">
+    <rect x="86" y="262" width="52" height="52" rx="4"/>
+    <rect x="146" y="262" width="52" height="52" rx="4" opacity=".7"/>
+  </g>
+  <g transform="translate(340,250)">
+    <ellipse cx="0" cy="34" rx="62" ry="12" fill="#000" opacity=".12"/>
+    <path d="M-52 30 Q-52 -12 0 -12 Q52 -12 52 30 Z" fill="#7d2f22"/>
+    <ellipse cx="0" cy="-12" rx="52" ry="14" fill="#a8422c"/>
+    <ellipse cx="0" cy="-14" rx="42" ry="10" fill="#e0a05e"/>
+  </g>
+  <text x="46" y="56" font-family="serif" font-size="17" fill="#7a5f33" letter-spacing="6">文明路 · 騎樓底</text>
+  <text x="46" y="352" font-family="serif" font-size="13" fill="#6c5936" letter-spacing="3">一九七八年，四張桌，一爐火</text>
+</svg>`;
+
+/* ============ 初始化 ============ */
+renderTabs();
+renderMenu();
+updateCart();
+onScroll();
+</script>
+</body>
+</html>
